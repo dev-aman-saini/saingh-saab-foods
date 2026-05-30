@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Singh Saab Foods | Rampur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #fffcf9; 
+            overflow-x: hidden; 
+            width: 100%;
+            color: #2d2d2d;
+        }
+
+        /* Modern Glassmorphism Header */
+        header { 
+            background: linear-gradient(135deg, #b12704 0%, #7a1b02 100%);
+            color: white; 
+            padding: 12px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .logo { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; 
+            letter-spacing: 1px;
+        }
+
+        /* Right Side 3-Lines Menu Container */
+        .right-header-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .insta-follow {
+            color: white; text-decoration: none; font-weight: 600;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 0.75rem; display: flex; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Hamburger 3-lines Button */
+        .hamburger-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .hamburger-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Dropdown Menu (3 options) */
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .nav-dropdown.show {
+            display: block;
+        }
+
+        .nav-dropdown button {
+            width: 100%;
+            padding: 14px 20px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-dropdown button:hover {
+            background: #fff4e6;
+            color: #b12704;
+        }
+
+        /* Premium Hero Section */
+        .hero { 
+            text-align: center; 
+            padding: 50px 20px; 
+            background: radial-gradient(circle, #ffffff 0%, #fdf5f2 100%);
+        }
+
+        .owner-container {
+            position: relative;
+            width: 220px; height: 220px; 
+            margin: 0 auto 25px auto;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 20px;
+            background-image: url('https://i.ibb.co/gZGdrhqN/Screenshot-20260514-122301.jpg'); 
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #eee;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .owner-photo { 
+            width: 160px; height: 160px; border-radius: 50%; 
+            border: 6px solid #fff; object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #b12704; margin-bottom: 5px; }
+        .tagline { color: #888; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; }
+
+        /* Stylish Buttons */
+        .btn-group { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 320px; margin: 0 auto; }
+        
+        .btn { 
+            padding: 16px; border-radius: 50px; text-decoration: none; 
+            font-weight: 600; color: white; text-align: center; 
+            font-size: 0.9rem; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .swiggy { background: #fc8019; box-shadow: 0 6px 20px rgba(252, 128, 25, 0.3); }
+        .zomato { background: #cb202d; box-shadow: 0 6px 20px rgba(203, 32, 45, 0.3); }
+        .btn:active { transform: scale(0.95); }
+
+        /* Food Cards Modern Look */
+        .section-title { 
+            text-align: center; color: #b12704; font-size: 1.6rem; margin: 50px 0 30px;
+            font-family: 'Playfair Display', serif;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 50px; height: 3px; background: #fc8019; margin: 10px auto;
+        }
+        
+        .grid-container { padding: 0 20px; display: grid; gap: 25px; }
+
+        .card { 
+            background: white; border-radius: 20px; overflow: hidden; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #f0f0f0;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+        
+        .card-info { padding: 20px 20px 10px 20px; text-align: center; }
+        .card-info h3 { font-size: 1rem; margin-bottom: 8px; color: #333; text-transform: uppercase; }
+        .price-tag { 
+            background: #fff4e6; color: #b12704; font-weight: 700; 
+            font-size: 1.1rem; padding: 5px 15px; border-radius: 20px; display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* --- Order Online Tab styling --- */
+        .order-online-tab {
+            border-top: 1px solid #f5f5f5;
+            padding: 12px;
+            background: #fffbf7;
+            text-align: center;
+        }
+        .order-toggle-btn {
+            background: #b12704;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(177, 39, 4, 0.2);
+            transition: background 0.3s;
+        }
+        .order-toggle-btn:hover {
+            background: #7a1b02;
+        }
+        .order-links-container {
+            display: none;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            animation: fadeInButtons 0.3s ease;
+        }
+        .order-links-container.active {
+            display: flex;
+        }
+        @keyframes fadeInButtons {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .mini-order-btn {
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .mini-swiggy { background: #fc8019; }
+        .mini-zomato { background: #cb202d; }
+
+        /* --- Full Page Overlay Menu Showcase --- */
+        .custom-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fffcf9;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 30px 20px;
+            animation: slideIn 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .overlay-header {
+            max-width: 1000px; margin: 0 auto 30px auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .overlay-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: #b12704; font-size: 1.8rem;
+        }
+        .close-overlay-btn {
+            background: #b12704; color: white; border: none;
+            width: 40px; height: 40px; border-radius: 50%;
+            font-size: 1.2rem; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(177, 39, 4, 0.3);
+        }
+
+        /* Location Section */
+        .map-section { padding: 60px 20px; text-align: center; background: #fffcf9; }
+        .map-preview { width: 100%; max-width: 450px; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        .map-card { background: white; border-radius: 20px; padding: 30px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+
+        .map-link-btn {
+            background: #1a73e8; color: white; padding: 16px;
+            text-decoration: none; border-radius: 50px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center; margin-top: 20px;
+            gap: 10px; box-shadow: 0 6px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        /* Bottom Owner Section */
+        .bottom-owner { 
+            padding: 60px 20px; text-align: center; 
+            background: #b12704; color: white; border-radius: 40px 40px 0 0;
+        }
+        .clean-owner-photo {
+            width: 140px; height: 140px; border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin-bottom: 15px; object-fit: cover;
+        }
+        .bottom-owner h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 1px; }
+
+        footer { background: #1a1a1a; color: #777; text-align: center; padding: 30px; font-size: 0.75rem; }
+
+        @media (min-width: 768px) {
+            .grid-container { grid-template-columns: repeat(3, 1fr); max-width: 1000px; margin: 0 auto; }
+            .btn-group { flex-direction: row; max-width: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Singh Saab Foods</div>
+        
+        <div class="right-header-menu">
+            <a href="https://www.instagram.com/singh_saab_foods?igsh=bmtiaTQ4OHl1MTdp" target="_blank" class="insta-follow">
+                <i class="fab fa-instagram"></i> FOLLOW
+            </a>
+            
+            <!-- Right side 3 lines menu button -->
+            <button class="hamburger-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Dropdown Options -->
+            <div class="nav-dropdown" id="menuDropdown">
+                <button onclick="showCategoryMenu('shakes')"><i class="fas fa-glass-martini-alt"></i> Shakes</button>
+                <button onclick="showCategoryMenu('cakes')"><i class="fas fa-birthday-cake"></i> Cakes</button>
+                <button onclick="showCategoryMenu('chocolates')"><i class="fas fa-candy-cane"></i> Chocolates</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="owner-container">
+            <img src="https://i.ibb.co/mCrPZxcf/Screenshot-20260514-122404.jpg" alt="Singh Saab Owner" class="owner-photo">
+        </div>
+        
+        <h1>Singh Saab Foods</h1>
+        <p class="tagline">Serving Purity Since 1990</p>
+        
+        <div class="btn-group">
+            <!-- Official Store Links for Hero Buttons -->
+            <a href="https://www.swiggy.com/restaurants/singh-saab-foods-civil-lines-rampur-813470" target="_blank" class="btn swiggy"><i class="fas fa-motorcycle"></i> Swiggy</a>
+            <a href="https://www.zomato.com/rampur/singh-saab-foods-civil-lines" target="_blank" class="btn zomato"><i class="fas fa-utensils"></i> Zomato</a>
+        </div>
+    </section>
+
+    <h2 class="section-title">Special Menu Items</h2>
+    <div class="grid-container">
+        <div class="card">
+            <img src="https://i.ibb.co/5WcQ5nW3/Screenshot-20260514-225604.jpg" alt="Fruit Cream">
+            <div class="card-info">
+                <h3>SHAHI FRUIT CREAM</h3>
+                <span class="price-tag">₹220</span>
+            </div>
+            <!-- Order Online Tab -->
+            <div class="order-online-tab">
+                <button class="order-toggle-btn" onclick="toggleOrderLinks(this)">
+                    <i class="fas fa-shopping-cart"></i> Order Online
+                </button>
+                <div class="order-links-container">
+                    <a href="https://www.swiggy.com/restaurants/singh-saab-foods-civil-lines-rampur-813470" target="_blank" class="mini-order-btn mini-swiggy"><i class="fas fa-motorcycle"></i> Swiggy</a>
+                    <a href="https://www.zomato.com/rampur/singh-saab-foods-civil-lines" target="_blank" class="mini-order-btn mini-zomato"><i class="fas fa-utensils"></i> Zomato</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="https://i.ibb.co/HT9dZ1Gn/Screenshot-20260514-225858.jpg" alt="Rabdi Vanilla">
+            <div class="card-info">
+                <h3>RABDI WITH VANILLA</h3>
+                <span class="price-tag">₹220</span>
+            </div>
+            <!-- Order Online Tab -->
+            <div class="order-online-tab">
+                <button class="order-toggle-btn" onclick="toggleOrderLinks(this)">
+                    <i class="fas fa-shopping-cart"></i> Order Online
+                </button>
+                <div class="order-links-container">
+                    <a href="https://www.swiggy.com/restaurants/singh-saab-foods-civil-lines-rampur-813470" target="_blank" class="mini-order-btn mini-swiggy"><i class="fas fa-motorcycle"></i> Swiggy</a>
+                    <a href="https://www.zomato.com/rampur/singh-saab-foods-civil-lines" target="_blank" class="mini-order-btn mini-zomato"><i class="fas fa-utensils"></i> Zomato</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ibb.co/whKPLtzc/Screenshot-20260514-225538.jpg" alt="Badam Shake">
+            <div class="card-info">
+                <h3>BADAM SHAKE</h3> 
+                <span class="price-tag">₹180</span>
+            </div>
+            <!-- Order Online Tab -->
+            <div class="order-online-tab">
+                <button class="order-toggle-btn" onclick="toggleOrderLinks(this)">
+                    <i class="fas fa-shopping-cart"></i> Order Online
+                </button>
+                <div class="order-links-container">
+                    <a href="https://www.swiggy.com/restaurants/singh-saab-foods-civil-lines-rampur-813470" target="_blank" class="mini-order-btn mini-swiggy"><i class="fas fa-motorcycle"></i> Swiggy</a>
+                    <a href="https://www.zomato.com/rampur/singh-saab-foods-civil-lines" target="_blank" class="mini-order-btn mini-zomato"><i class="fas fa-utensils"></i> Zomato</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- PURA ALAG SEPARATE PART (Overlay Menu Screen) --- -->
+    <div class="custom-menu-overlay" id="menuOverlay">
+        <div class="overlay-header">
+            <h2 id="overlayTitle">Category Name</h2>
+            <button class="close-overlay-btn" onclick="closeCategoryMenu()">&times;</button>
+        </div>
+        <!-- Isme photos, price aur Order tabs ke sath cards load honge -->
+        <div class="grid-container" id="overlayGrid"></div>
+    </div>
+
+    <section class="map-section">
+        <h2 class="section-title">Visit Our Outlet</h2>
+        <img src="https://i.ibb.co/gZGdrhqN/Screenshot-20260514-122301.jpg" alt="Map Location" class="map-preview">
+        
+        <div class="map-card">
+            <i class="fas fa-utensils" style="font-size: 1.5rem; color: #b12704; margin-bottom: 10px;"></i>
+            <p style="color: #555; line-height: 1.6;">
+                Near Railway Station Road, Civil Lines,<br>
+                <b>Rampur, Uttar Pradesh</b>
+            </p>
+            
+            <a href="https://maps.app.goo.gl/4yWLxBfMqCMQGx8XA?g_st=ac" target="_blank" class="map-link-btn">
+                <i class="fas fa-location-arrow"></i> GET DIRECTIONS
+            </a>
+        </div>
+    </section>
+          
+    <section class="bottom-owner">
+        <img src="https://i.ibb.co/3YyM4TRy/IMG-20260514-231032.jpg" alt="Jasmeet Dhingra" class="clean-owner-photo">
+        <h2>JASMEET DHINGRA</h2>
+        <p style="opacity: 0.8; font-size: 0.9rem; margin-top: 5px;">The Man Behind the Taste</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Singh Saab Foods - Rampur. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const menuDropdown = document.getElementById('menuDropdown');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayGrid = document.getElementById('overlayGrid');
+
+        // Sabhi items ka photo, naam, price, aur actual digital store links mapped hain
+        const swiggyStoreUrl = "https://www.swiggy.com/restaurants/singh-saab-foods-civil-lines-rampur-813470";
+        const zomatoStoreUrl = "https://www.zomato.com/rampur/singh-saab-foods-civil-lines";
+
+        const categoryData = {
+            shakes: {
+                title: "Refreshing Shakes",
+                items: [
+                    { name: "Chocolate Oreo Shake", price: "₹160", image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "KitKat Crunch Shake", price: "₹170", image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "Badam Premium Shake", price: "₹180", image: "https://i.ibb.co/whKPLtzc/Screenshot-20260514-225538.jpg", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl }
+                ]
+            },
+            cakes: {
+                title: "Premium Cakes",
+                items: [
+                    { name: "Chocolate Truffle Cake", price: "₹490", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "Red Velvet Special", price: "₹550", image: "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "Black Forest Classic", price: "₹450", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl }
+                ]
+            },
+            chocolates: {
+                title: "Handmade Chocolates",
+                items: [
+                    { name: "Dark Chocolate Slab", price: "₹90", image: "https://images.unsplash.com/photo-1548907040-4d42b52125ca?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "Fruit & Nut Assorted", price: "₹120", image: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl },
+                    { name: "Crunchy Hazelnut Bliss", price: "₹150", image: "https://images.unsplash.com/photo-1544982503-9f984c14501a?w=500&auto=format&fit=crop", swiggy: swiggyStoreUrl, zomato: zomatoStoreUrl }
+                ]
+            }
+        };
+
+        // 3-Lines Button click par toggle dropdown
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuDropdown.classList.toggle('show');
+        });
+
+        // Bahar click karne par dropdown band ho jaye
+        window.addEventListener('click', () => {
+            menuDropdown.classList.remove('show');
+        });
+
+        // Toggle Order Online internal links
+        function toggleOrderLinks(button) {
+            const linksContainer = button.nextElementSibling;
+            linksContainer.classList.toggle('active');
+        }
+
+        // Alag part/section open karne ka function (With Images, Price & Order options)
+        function showCategoryMenu(category) {
+            const data = categoryData[category];
+            overlayTitle.innerText = data.title;
+            
+            // Purana content saaf karein
+            overlayGrid.innerHTML = '';
+            
+            // Naye items cards inject karein photos ke sath
+            data.items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="card-info">
+                        <h3>${item.name}</h3>
+                        <span class="price-tag">${item.price}</span>
+                    </div>
+                    <div class="order-online-tab">
+                        <button class="order-toggle-btn" onclick="toggleOrderLinks(this)">
+                            <i class="fas fa-shopping-cart"></i> Order Online
+                        </button>
+                        <div class="order-links-container">
+                            <a href="${item.swiggy}" target="_blank" class="mini-order-btn mini-swiggy"><i class="fas fa-motorcycle"></i> Swiggy</a>
+                            <a href="${item.zomato}" target="_blank" class="mini-order-btn mini-zomato"><i class="fas fa-utensils"></i> Zomato</a>
+                        </div>
+                    </div>
+                `;
+                overlayGrid.appendChild(card);
+            });
+            
+            // Overlay open karein aur dropdown chhupayein
+            menuOverlay.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Base page scroll lock
+            menuDropdown.classList.remove('show');
+        }
+
+        // Alag part ko band karne ka function
+        function closeCategoryMenu() {
+            menuOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Base page scroll back
+        }
+    </script>
+</body>
+</html>
